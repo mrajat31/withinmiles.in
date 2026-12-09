@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next'
 import type { Trip, TripInput } from '../../lib/types'
 import { TRIP_CATEGORIES, REGIONS } from '../../lib/types'
 import { createTrip, updateTrip, uploadTripImage, slugify } from '../../lib/trips'
+import { cdnUrl } from '../../lib/cdn'
 
 interface Props {
   trip: Trip | null
@@ -328,7 +329,7 @@ export default function TripForm({ trip, initial = null, photoOnly = false, onDo
         <div>
           <p className="text-sm font-medium text-slate-700">{f('image')} *</p>
           {form.image_url && (
-            <img src={form.image_url} alt="" className="mt-2 h-40 w-full rounded-xl object-cover" />
+            <img src={cdnUrl(form.image_url, 800)} alt="" className="mt-2 h-40 w-full rounded-xl object-cover" />
           )}
           <div className="mt-2 flex flex-wrap items-center gap-3">
             <label className="cursor-pointer rounded-full bg-brand-50 px-4 py-2 text-sm font-semibold text-brand-700 transition hover:bg-brand-100">

@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react'
+import { cdnUrl } from '../lib/cdn'
 
 export interface LightboxItem {
   src: string
@@ -82,7 +83,7 @@ export default function Lightbox({ items, index, onClose, onIndex }: Props) {
 
       <figure className="max-h-full max-w-full p-4" onClick={(e) => e.stopPropagation()}>
         <img
-          src={item.src}
+          src={cdnUrl(item.src, 1600)}
           alt={item.caption ?? ''}
           className="max-h-[85vh] max-w-full rounded-lg object-contain"
         />

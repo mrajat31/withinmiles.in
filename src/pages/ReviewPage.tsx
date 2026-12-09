@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from 'react'
 import { useTranslation } from 'react-i18next'
 import { submitReview, uploadReviewPhoto } from '../lib/reviews'
+import { cdnUrl } from '../lib/cdn'
 import { isSupabaseConfigured } from '../lib/supabase'
 
 const inputCls =
@@ -108,7 +109,7 @@ export default function ReviewPage() {
               <div className="mt-2 grid grid-cols-3 gap-2">
                 {photoUrls.map((url, i) => (
                   <div key={url} className="relative">
-                    <img src={url} alt="" className="h-24 w-full rounded-xl object-cover" />
+                    <img src={cdnUrl(url, 400)} alt="" className="h-24 w-full rounded-xl object-cover" />
                     <button
                       type="button"
                       aria-label="Remove photo"

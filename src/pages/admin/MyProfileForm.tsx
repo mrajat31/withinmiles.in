@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next'
 import type { Profile } from '../../lib/types'
 import { fetchMyProfile, upsertMyProfile } from '../../lib/team'
 import { uploadTripImage } from '../../lib/trips'
+import { cdnUrl } from '../../lib/cdn'
 
 const inputCls =
   'mt-1.5 w-full rounded-xl border border-slate-200 px-4 py-2.5 text-sm outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-100'
@@ -94,7 +95,7 @@ export default function MyProfileForm() {
       <div className="flex items-center gap-5">
         <span className="grid h-20 w-20 shrink-0 place-items-center overflow-hidden rounded-full bg-slate-100 text-2xl font-bold text-slate-400">
           {form.photo_url ? (
-            <img src={form.photo_url} alt="" className="h-full w-full object-cover" />
+            <img src={cdnUrl(form.photo_url, 200)} alt="" className="h-full w-full object-cover" />
           ) : (
             (form.full_name.trim()[0] ?? '?').toUpperCase()
           )}

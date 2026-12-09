@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next'
 import type { Trip, GalleryPhoto } from '../lib/types'
 import { tripTags } from '../lib/types'
 import { fetchTripGallery } from '../lib/gallery'
+import { cdnUrl } from '../lib/cdn'
 import Lightbox from '../components/Lightbox'
 import {
   fetchTripBySlug,
@@ -120,7 +121,7 @@ export default function TripDetail() {
       {/* Hero image: landscape fills the screen, vertical posters sit framed on dark */}
       <section className="relative h-[60vh] min-h-[420px] overflow-hidden bg-gradient-to-b from-slate-900 to-slate-800">
         <img
-          src={trip.image_url}
+          src={cdnUrl(trip.image_url, 1920)}
           alt={tripTitle(trip, lang)}
           onLoad={(e) => {
             const img = e.currentTarget
@@ -287,7 +288,7 @@ export default function TripDetail() {
                       className="group shrink-0 snap-start overflow-hidden rounded-xl"
                     >
                       <img
-                        src={p.image_url}
+                        src={cdnUrl(p.image_url, 640)}
                         alt={p.caption ?? ''}
                         loading="lazy"
                         className="h-44 w-64 object-cover transition duration-500 group-hover:scale-105"

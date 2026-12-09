@@ -1,9 +1,12 @@
 import { useState, type SyntheticEvent } from 'react'
+import { cdnUrl } from '../lib/cdn'
 
 interface Props {
   src: string
   alt: string
   className?: string
+  /** Target render width in px for the CDN-resized version. */
+  width?: number
 }
 
 /**
@@ -11,8 +14,9 @@ interface Props {
  * box edge to edge, while portrait (vertical) photos are shown complete,
  * framed on a dark backdrop.
  */
-export default function SmartImage({ src, alt, className = '' }: Props) {
+export default function SmartImage({ src, alt, className = '', width = 800 }: Props) {
   const [portrait, setPortrait] = useState(false)
+  const resolved = cdnUrl(src, width)
 
   const onLoad = (e: SyntheticEvent<HTMLImageElement>) => {
     const img = e.currentTarget
@@ -22,7 +26,7 @@ export default function SmartImage({ src, alt, className = '' }: Props) {
   if (!portrait) {
     return (
       <img
-        src={src}
+        src={resolved}
         alt={alt}
         loading="lazy"
         onLoad={onLoad}
@@ -35,7 +39,7 @@ export default function SmartImage({ src, alt, className = '' }: Props) {
   return (
     <div className="isolate h-full w-full overflow-hidden bg-gradient-to-b from-slate-900 to-slate-800">
       <img
-        src={src}
+        src={resolved}
         alt={alt}
         loading="lazy"
         className={`h-full w-full object-contain ${className}`}

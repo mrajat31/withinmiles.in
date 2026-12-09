@@ -2,6 +2,7 @@
 import { useTranslation } from 'react-i18next'
 import type { Review } from '../../lib/types'
 import { fetchAllReviews, setReviewApproval, deleteReview, reviewPhotos } from '../../lib/reviews'
+import { cdnUrl } from '../../lib/cdn'
 
 export default function ReviewsManager() {
   const { t } = useTranslation()
@@ -89,7 +90,7 @@ export default function ReviewsManager() {
               {reviewPhotos(r).length > 0 && (
                 <div className="mt-3 flex flex-wrap gap-2">
                   {reviewPhotos(r).map((p) => (
-                    <img key={p} src={p} alt="" className="h-24 w-32 rounded-xl object-cover" />
+                    <img key={p} src={cdnUrl(p, 300)} alt="" className="h-24 w-32 rounded-xl object-cover" />
                   ))}
                 </div>
               )}

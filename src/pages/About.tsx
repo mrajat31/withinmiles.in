@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next'
 import type { Profile } from '../lib/types'
 import { fetchPublicProfiles } from '../lib/team'
 import { fetchSetting } from '../lib/settings'
+import { cdnUrl } from '../lib/cdn'
 
 const ABOUT_FALLBACK =
   'https://images.unsplash.com/photo-1533130061792-64b345e4a833?auto=format&fit=crop&w=1600&q=80'
@@ -39,7 +40,7 @@ export default function About() {
       {/* Story over the owner-managed background image */}
       <section className="relative flex min-h-[75vh] items-center overflow-hidden">
         <img
-          src={aboutImage}
+          src={cdnUrl(aboutImage, 1920)}
           alt="Travellers on a trail"
           className="absolute inset-0 h-full w-full object-cover"
         />
@@ -89,7 +90,7 @@ export default function About() {
               >
                 <span className="mx-auto grid h-24 w-24 place-items-center overflow-hidden rounded-full bg-brand-900 font-display text-3xl font-semibold text-sand-300">
                   {member.photo_url ? (
-                    <img src={member.photo_url} alt={member.full_name} className="h-full w-full object-cover" />
+                    <img src={cdnUrl(member.photo_url, 200)} alt={member.full_name} className="h-full w-full object-cover" />
                   ) : (
                     (member.full_name.trim()[0] ?? '?').toUpperCase()
                   )}

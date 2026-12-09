@@ -2,6 +2,7 @@ import { useEffect, useState, type FormEvent } from 'react'
 import { useTranslation } from 'react-i18next'
 import type { Profile } from '../../lib/types'
 import { fetchAllProfiles, updateProfileAdmin, createTeamLogin } from '../../lib/team'
+import { cdnUrl } from '../../lib/cdn'
 
 const inputCls =
   'mt-1.5 w-full rounded-xl border border-slate-200 px-4 py-2.5 text-sm outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-100'
@@ -98,7 +99,7 @@ export default function TeamManager() {
           >
             <span className="grid h-12 w-12 shrink-0 place-items-center overflow-hidden rounded-full bg-slate-100 font-bold text-slate-400">
               {p.photo_url ? (
-                <img src={p.photo_url} alt="" className="h-full w-full object-cover" />
+                <img src={cdnUrl(p.photo_url, 200)} alt="" className="h-full w-full object-cover" />
               ) : (
                 (p.full_name.trim()[0] ?? '?').toUpperCase()
               )}

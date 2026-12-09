@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { supabase } from '../../lib/supabase'
+import { cdnUrl } from '../../lib/cdn'
 import { fetchAllTrips, deleteTrip, updateTrip, formatPrice } from '../../lib/trips'
 import { fetchMyProfile } from '../../lib/team'
 import type { Trip, Profile } from '../../lib/types'
@@ -190,7 +191,7 @@ export default function AdminDashboard() {
               className="flex flex-wrap items-center gap-4 rounded-2xl bg-white p-4 shadow-sm ring-1 ring-slate-100"
             >
               <img
-                src={trip.image_url}
+                src={cdnUrl(trip.image_url, 200)}
                 alt=""
                 className="h-16 w-24 rounded-xl object-cover"
               />

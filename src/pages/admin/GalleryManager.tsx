@@ -8,6 +8,7 @@ import {
   uploadGalleryImage,
 } from '../../lib/gallery'
 import { fetchAllTrips } from '../../lib/trips'
+import { cdnUrl } from '../../lib/cdn'
 import { supabase } from '../../lib/supabase'
 
 export default function GalleryManager({ canDeleteAll }: { canDeleteAll: boolean }) {
@@ -126,7 +127,7 @@ export default function GalleryManager({ canDeleteAll }: { canDeleteAll: boolean
         <div className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
           {photos.map((p) => (
             <figure key={p.id} className="group relative overflow-hidden rounded-xl">
-              <img src={p.image_url} alt="" loading="lazy" className="h-40 w-full object-cover" />
+              <img src={cdnUrl(p.image_url, 400)} alt="" loading="lazy" className="h-40 w-full object-cover" />
               <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent px-3 pb-2 pt-6 text-xs text-white">
                 {p.caption || tripName(p.trip_id)}
               </figcaption>

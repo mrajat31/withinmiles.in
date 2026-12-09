@@ -12,6 +12,7 @@ import {
   INSTAGRAM_URL,
 } from '../lib/trips'
 import { fetchHeroImages } from '../lib/heroImages'
+import { cdnUrl } from '../lib/cdn'
 
 /** Verified destination thumbnails (each from that place's own Wikipedia article). */
 const REGION_IMAGES: Record<string, string> = {
@@ -90,7 +91,7 @@ export default function Home() {
           ) : (
             <img
               key={src}
-              src={src}
+              src={cdnUrl(src, 1920)}
               onError={(e) => {
                 if (src === '/images/hero.jpg' && e.currentTarget.src !== HERO_FALLBACK) {
                   e.currentTarget.src = HERO_FALLBACK

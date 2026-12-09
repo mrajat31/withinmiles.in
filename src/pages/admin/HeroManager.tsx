@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { fetchHeroImageRows, addHeroImage, deleteHeroImage, type HeroImage } from '../../lib/heroImages'
 import { uploadTripImage } from '../../lib/trips'
 import { fetchSetting, setSetting } from '../../lib/settings'
+import { cdnUrl } from '../../lib/cdn'
 
 export default function HeroManager() {
   const { t } = useTranslation()
@@ -87,7 +88,7 @@ export default function HeroManager() {
               {/\.(mp4|webm|ogg|mov)(\?|#|$)/i.test(img.image_url) ? (
                 <video src={img.image_url} muted playsInline preload="metadata" className="h-36 w-full object-cover" />
               ) : (
-                <img src={img.image_url} alt="" className="h-36 w-full object-cover" />
+                <img src={cdnUrl(img.image_url, 400)} alt="" className="h-36 w-full object-cover" />
               )}
               <button
                 onClick={async () => {
@@ -113,7 +114,7 @@ export default function HeroManager() {
         <h2 className="font-display text-xl font-semibold text-slate-900">{f('aboutTitle')}</h2>
         <p className="mt-1 text-sm text-slate-500">{f('aboutHint')}</p>
         {aboutImage && (
-          <img src={aboutImage} alt="" className="mt-4 h-44 w-full max-w-xl rounded-2xl object-cover" />
+          <img src={cdnUrl(aboutImage, 800)} alt="" className="mt-4 h-44 w-full max-w-xl rounded-2xl object-cover" />
         )}
         <label className="mt-4 inline-block cursor-pointer rounded-full bg-brand-600 px-6 py-2.5 text-sm font-semibold text-white transition hover:bg-brand-700">
           {aboutUploading ? f('uploading') : f('upload')}

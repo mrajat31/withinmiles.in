@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next'
 import type { Review } from '../lib/types'
 import { fetchApprovedReviews, reviewPhotos } from '../lib/reviews'
 import { isSupabaseConfigured } from '../lib/supabase'
+import { cdnUrl } from '../lib/cdn'
 import { GOOGLE_REVIEW_URL } from '../lib/trips'
 
 function Stars({ value }: { value: number }) {
@@ -127,7 +128,7 @@ export default function ReviewsSection() {
                   className="w-[85%] shrink-0 snap-center overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-slate-100 sm:w-[380px] sm:snap-start"
                 >
                   {photos[0] && (
-                    <img src={photos[0]} alt="" loading="lazy" className="h-44 w-full object-cover" />
+                    <img src={cdnUrl(photos[0], 800)} alt="" loading="lazy" className="h-44 w-full object-cover" />
                   )}
                   <div className="p-7">
                     <Stars value={r.rating} />
@@ -137,7 +138,7 @@ export default function ReviewsSection() {
                     {photos.length > 1 && (
                       <div className="mt-4 flex gap-2">
                         {photos.slice(1, 4).map((p) => (
-                          <img key={p} src={p} alt="" loading="lazy" className="h-14 w-14 rounded-lg object-cover" />
+                          <img key={p} src={cdnUrl(p, 200)} alt="" loading="lazy" className="h-14 w-14 rounded-lg object-cover" />
                         ))}
                         {photos.length > 4 && (
                           <span className="grid h-14 w-14 place-items-center rounded-lg bg-slate-100 text-xs font-semibold text-slate-500">

@@ -1,5 +1,6 @@
 import { supabase, isSupabaseConfigured } from './supabase'
 import { sampleTrips } from './sampleTrips'
+import { compressImage } from './gallery'
 import type { Trip, TripInput } from './types'
 
 export const WHATSAPP_NUMBER = '918767959561'
@@ -133,11 +134,13 @@ export async function deleteTrip(id: string): Promise<void> {
 /** Upload a trip image to Supabase storage; returns the public URL. */
 export async function uploadTripImage(file: File): Promise<string> {
   if (!supabase) throw new Error('Supabase is not configured')
-  const ext = file.name.split('.').pop() ?? 'jpg'
+  const blob = await compressImage(file)
+  const ext = blob.type === 'image/jpeg' ? 'jpg' : (file.name.split('.').pop() ?? 'jpg')
   const path = `${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${ext}`
-  const { error } = await supabase.storage.from('trip-images').upload(path, file, {
+  const { error } = await supabase.storage.from('trip-images').upload(path, blob, {
     cacheControl: '31536000',
     upsert: false,
+    contentType: blob.type || file.type,
   })
   if (error) throw error
   const { data } = supabase.storage.from('trip-images').getPublicUrl(path)

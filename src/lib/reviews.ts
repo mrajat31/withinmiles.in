@@ -1,4 +1,5 @@
 ﻿import { supabase, isSupabaseConfigured } from './supabase'
+import { compressImage } from './gallery'
 import type { Review } from './types'
 
 /** Sample reviews shown until Supabase is connected. */
@@ -99,11 +100,13 @@ export function reviewPhotos(r: Review): string[] {
 /** Upload a customer's review photo (anonymous allowed); returns public URL. */
 export async function uploadReviewPhoto(file: File): Promise<string> {
   if (!supabase) throw new Error('Reviews are not enabled yet')
-  const ext = file.name.split('.').pop() ?? 'jpg'
+  const blob = await compressImage(file)
+  const ext = blob.type === 'image/jpeg' ? 'jpg' : (file.name.split('.').pop() ?? 'jpg')
   const path = `${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${ext}`
-  const { error } = await supabase.storage.from('review-photos').upload(path, file, {
+  const { error } = await supabase.storage.from('review-photos').upload(path, blob, {
     cacheControl: '31536000',
     upsert: false,
+    contentType: blob.type || file.type,
   })
   if (error) throw error
   const { data } = supabase.storage.from('review-photos').getPublicUrl(path)

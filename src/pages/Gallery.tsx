@@ -4,6 +4,7 @@ import type { GalleryPhoto, Trip, Review } from '../lib/types'
 import { fetchGalleryPhotos } from '../lib/gallery'
 import { fetchActiveTrips, tripTitle } from '../lib/trips'
 import { fetchApprovedReviews, reviewPhotos } from '../lib/reviews'
+import { cdnUrl } from '../lib/cdn'
 import Lightbox, { type LightboxItem } from '../components/Lightbox'
 
 interface WallItem extends LightboxItem {
@@ -131,7 +132,7 @@ export default function Gallery() {
               className="group block w-full break-inside-avoid overflow-hidden rounded-2xl"
             >
               <img
-                src={item.src}
+                src={cdnUrl(item.src, 800)}
                 alt={item.caption ?? ''}
                 loading="lazy"
                 className="w-full transition duration-500 group-hover:scale-105"

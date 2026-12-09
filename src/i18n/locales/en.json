@@ -107,7 +107,9 @@
     "uploadPhoto": "Upload photos",
     "addMore": "Add more photos",
     "changePhoto": "Change photo",
-    "uploading": "Uploading..."
+    "uploading": "Uploading...",
+    "waFallback": "Online submissions are temporarily unavailable. Send us your review on WhatsApp instead — we'll post it for you:",
+    "waFallbackCta": "Send on WhatsApp"
   },
   "gallery": {
     "title": "Trip Gallery",
@@ -366,7 +368,9 @@
     "referredLabel": "Name of the Community member who referred you",
     "feeNote": "After we verify your treks, we'll message you on WhatsApp to collect the ₹500 annual fee and activate your membership. Your 5% discount applies to every booking for 1 year.",
     "submit": "Submit Application",
-    "success": "Application received! We'll verify your treks and message you on WhatsApp to activate your membership."
+    "success": "Application received! We'll verify your treks and message you on WhatsApp to activate your membership.",
+    "waFallback": "Online applications are temporarily unavailable. Send your application on WhatsApp instead:",
+    "waFallbackCta": "Send on WhatsApp"
   },
   "bot": {
     "role": "Your travel buddy · withinmiles.in",

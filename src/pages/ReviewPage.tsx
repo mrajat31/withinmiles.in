@@ -2,6 +2,7 @@ import { useState, type FormEvent } from 'react'
 import { useTranslation } from 'react-i18next'
 import { submitReview, uploadReviewPhoto } from '../lib/reviews'
 import { cdnUrl } from '../lib/cdn'
+import { WHATSAPP_NUMBER } from '../lib/trips'
 import { isSupabaseConfigured } from '../lib/supabase'
 
 const inputCls =
@@ -53,6 +54,18 @@ export default function ReviewPage() {
     } finally {
       setBusy(false)
     }
+  }
+
+  /** When the database is unreachable (e.g. temporary quota restriction),
+   *  visitors can send their review on WhatsApp instead. */
+  const waFallbackLink = () => {
+    const msg =
+      `Hi Within Miles! I'd like to share a review.\n` +
+      `Name: ${name.trim()}\n` +
+      (tripName.trim() ? `Trip: ${tripName.trim()}\n` : '') +
+      `Rating: ${'★'.repeat(rating)} (${rating}/5)\n` +
+      `Review: ${text.trim()}`
+    return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`
   }
 
   return (
@@ -138,7 +151,19 @@ export default function ReviewPage() {
             </label>
           </div>
 
-          {error && <p className="mt-3 text-sm text-rose-600">{error}</p>}
+          {error && (
+            <div className="mt-4 rounded-xl bg-amber-50 p-4 ring-1 ring-amber-200">
+              <p className="text-sm text-amber-800">{t('reviews.waFallback')}</p>
+              <a
+                href={waFallbackLink()}
+                target="_blank"
+                rel="noreferrer"
+                className="mt-3 inline-block rounded-full bg-emerald-600 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-emerald-700"
+              >
+                {t('reviews.waFallbackCta')}
+              </a>
+            </div>
+          )}
           <button
             type="submit"
             disabled={busy || uploading}

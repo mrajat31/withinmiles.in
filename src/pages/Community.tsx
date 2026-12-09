@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from 'react'
 import { useTranslation } from 'react-i18next'
 import { submitMembership } from '../lib/members'
+import { WHATSAPP_NUMBER } from '../lib/trips'
 import { isSupabaseConfigured } from '../lib/supabase'
 import type { Member } from '../lib/types'
 
@@ -50,6 +51,22 @@ export default function Community() {
   }
 
   const benefits = [c('benefit1'), c('benefit2'), c('benefit3')]
+
+  /** When the database is unreachable (e.g. temporary quota restriction),
+   *  visitors can send their application on WhatsApp instead. */
+  const waFallbackLink = () => {
+    const msg =
+      `Hi Within Miles! I'd like to apply for the WithinMiles Community.\n` +
+      `Name: ${form.full_name.trim()}\n` +
+      `WhatsApp: ${form.whatsapp.trim()}\n` +
+      (form.email.trim() ? `Email: ${form.email.trim()}\n` : '') +
+      (form.city.trim() ? `City: ${form.city.trim()}\n` : '') +
+      `Treks done with you: ${form.treks_done.trim()}` +
+      (form.eligibility === 'one_trek_with_member' && form.referred_by.trim()
+        ? `\nReferred by: ${form.referred_by.trim()}`
+        : '')
+    return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`
+  }
 
   return (
     <div>
@@ -162,7 +179,19 @@ export default function Community() {
               {c('feeNote')}
             </p>
 
-            {error && <p className="mt-3 text-sm text-rose-600">{error}</p>}
+            {error && (
+              <div className="mt-4 rounded-xl bg-amber-50 p-4 ring-1 ring-amber-200">
+                <p className="text-sm text-amber-800">{c('waFallback')}</p>
+                <a
+                  href={waFallbackLink()}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="mt-3 inline-block rounded-full bg-emerald-600 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-emerald-700"
+                >
+                  {c('waFallbackCta')}
+                </a>
+              </div>
+            )}
 
             <button
               type="submit"

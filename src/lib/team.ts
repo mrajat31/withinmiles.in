@@ -1,5 +1,6 @@
 ﻿import { supabase, isSupabaseConfigured } from './supabase'
 import { createClient } from '@supabase/supabase-js'
+import { snapshotProfiles, warnSnapshotFallback } from './snapshot'
 import type { Profile } from './types'
 
 /** Sample team shown until Supabase is connected. */
@@ -18,15 +19,20 @@ export const sampleTeam: Profile[] = [
 
 export async function fetchPublicProfiles(): Promise<Profile[]> {
   if (!isSupabaseConfigured || !supabase) return sampleTeam
-  const { data, error } = await supabase
-    .from('profiles')
-    .select('*')
-    .eq('is_public', true)
-    .order('created_at', { ascending: true })
-  if (error) throw error
-  // No sample fallback once the real database is live:
-  // hidden profiles stay hidden.
-  return (data ?? []) as Profile[]
+  try {
+    const { data, error } = await supabase
+      .from('profiles')
+      .select('*')
+      .eq('is_public', true)
+      .order('created_at', { ascending: true })
+    if (error) throw error
+    // No sample fallback once the real database is live:
+    // hidden profiles stay hidden.
+    return (data ?? []) as Profile[]
+  } catch (err) {
+    warnSnapshotFallback('team', err)
+    return snapshotProfiles
+  }
 }
 
 export async function fetchMyProfile(): Promise<Profile | null> {

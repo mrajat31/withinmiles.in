@@ -1,4 +1,5 @@
 import { supabase, isSupabaseConfigured } from './supabase'
+import { snapshotHeroImages, warnSnapshotFallback } from './snapshot'
 
 export interface HeroImage {
   id: string
@@ -9,12 +10,17 @@ export interface HeroImage {
 /** Public: active hero slideshow image URLs. */
 export async function fetchHeroImages(): Promise<string[]> {
   if (!isSupabaseConfigured || !supabase) return []
-  const { data, error } = await supabase
-    .from('hero_images')
-    .select('image_url')
-    .order('created_at', { ascending: true })
-  if (error) throw error
-  return (data ?? []).map((row) => row.image_url as string)
+  try {
+    const { data, error } = await supabase
+      .from('hero_images')
+      .select('image_url')
+      .order('created_at', { ascending: true })
+    if (error) throw error
+    return (data ?? []).map((row) => row.image_url as string)
+  } catch (err) {
+    warnSnapshotFallback('hero images', err)
+    return snapshotHeroImages
+  }
 }
 
 /** Owner: full rows for management. */

@@ -27,6 +27,13 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      # Refresh the bundled data snapshot (read-only fallback used when
+      # Supabase is restricted). Best effort: keep the committed snapshot
+      # if Supabase is unreachable at build time.
+      - run: node scripts/make-snapshot.mjs || echo "Snapshot refresh failed; using committed snapshot"
+        env:
+          VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL || 'https://tfeeuwsmhecawuyswntm.supabase.co' }}
+          VITE_SUPABASE_ANON_KEY: ${{ secrets.VITE_SUPABASE_ANON_KEY || 'sb_publishable_GF5EYK3P3hWaqrM8BiVFuA_rWki_0Fr' }}
       - run: npm run build
         env:
           # Publishable/anon key is safe to expose — it ships in the browser bundle

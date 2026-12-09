@@ -1,5 +1,6 @@
 ﻿import { supabase, isSupabaseConfigured } from './supabase'
 import { compressImage } from './gallery'
+import { snapshotReviews, warnSnapshotFallback } from './snapshot'
 import type { Review } from './types'
 
 /** Sample reviews shown until Supabase is connected. */
@@ -32,15 +33,20 @@ export const sampleReviews: Review[] = [
 
 export async function fetchApprovedReviews(): Promise<Review[]> {
   if (!isSupabaseConfigured || !supabase) return sampleReviews
-  const { data, error } = await supabase
-    .from('reviews')
-    .select('*')
-    .eq('is_approved', true)
-    .order('created_at', { ascending: false })
-    .limit(9)
-  if (error) throw error
-  // Real reviews only once the database is live; no sample fallback.
-  return (data ?? []) as Review[]
+  try {
+    const { data, error } = await supabase
+      .from('reviews')
+      .select('*')
+      .eq('is_approved', true)
+      .order('created_at', { ascending: false })
+      .limit(9)
+    if (error) throw error
+    // Real reviews only once the database is live; no sample fallback.
+    return (data ?? []) as Review[]
+  } catch (err) {
+    warnSnapshotFallback('reviews', err)
+    return snapshotReviews
+  }
 }
 
 /** Owner only: all reviews including pending (enforced by RLS). */

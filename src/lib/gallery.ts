@@ -1,27 +1,38 @@
 import { supabase } from './supabase'
+import { snapshotGalleryPhotos, warnSnapshotFallback } from './snapshot'
 import type { GalleryPhoto } from './types'
 
 export async function fetchGalleryPhotos(): Promise<GalleryPhoto[]> {
   if (!supabase) return []
-  const { data, error } = await supabase
-    .from('gallery_photos')
-    .select('*')
-    .order('sort_order', { ascending: true })
-    .order('created_at', { ascending: false })
-  if (error) throw error
-  return (data ?? []) as GalleryPhoto[]
+  try {
+    const { data, error } = await supabase
+      .from('gallery_photos')
+      .select('*')
+      .order('sort_order', { ascending: true })
+      .order('created_at', { ascending: false })
+    if (error) throw error
+    return (data ?? []) as GalleryPhoto[]
+  } catch (err) {
+    warnSnapshotFallback('gallery', err)
+    return snapshotGalleryPhotos
+  }
 }
 
 export async function fetchTripGallery(tripId: string): Promise<GalleryPhoto[]> {
   if (!supabase) return []
-  const { data, error } = await supabase
-    .from('gallery_photos')
-    .select('*')
-    .eq('trip_id', tripId)
-    .order('sort_order', { ascending: true })
-    .order('created_at', { ascending: false })
-  if (error) throw error
-  return (data ?? []) as GalleryPhoto[]
+  try {
+    const { data, error } = await supabase
+      .from('gallery_photos')
+      .select('*')
+      .eq('trip_id', tripId)
+      .order('sort_order', { ascending: true })
+      .order('created_at', { ascending: false })
+    if (error) throw error
+    return (data ?? []) as GalleryPhoto[]
+  } catch (err) {
+    warnSnapshotFallback('trip gallery', err)
+    return snapshotGalleryPhotos.filter((p) => p.trip_id === tripId)
+  }
 }
 
 export async function addGalleryPhoto(input: {

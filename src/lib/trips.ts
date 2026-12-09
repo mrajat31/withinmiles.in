@@ -1,6 +1,7 @@
 import { supabase, isSupabaseConfigured } from './supabase'
 import { sampleTrips } from './sampleTrips'
 import { compressImage } from './gallery'
+import { snapshotTrips, warnSnapshotFallback } from './snapshot'
 import type { Trip, TripInput } from './types'
 
 export const WHATSAPP_NUMBER = '918767959561'
@@ -74,27 +75,37 @@ export async function fetchActiveTrips(): Promise<Trip[]> {
   if (!isSupabaseConfigured || !supabase) {
     return sampleTrips.filter((t) => t.is_active)
   }
-  const { data, error } = await supabase
-    .from('trips')
-    .select('*')
-    .eq('is_active', true)
-    .order('is_featured', { ascending: false })
-    .order('created_at', { ascending: false })
-  if (error) throw error
-  return (data ?? []) as Trip[]
+  try {
+    const { data, error } = await supabase
+      .from('trips')
+      .select('*')
+      .eq('is_active', true)
+      .order('is_featured', { ascending: false })
+      .order('created_at', { ascending: false })
+    if (error) throw error
+    return (data ?? []) as Trip[]
+  } catch (err) {
+    warnSnapshotFallback('trips', err)
+    return snapshotTrips.filter((t) => t.is_active)
+  }
 }
 
 export async function fetchTripBySlug(slug: string): Promise<Trip | null> {
   if (!isSupabaseConfigured || !supabase) {
     return sampleTrips.find((t) => t.slug === slug) ?? null
   }
-  const { data, error } = await supabase
-    .from('trips')
-    .select('*')
-    .eq('slug', slug)
-    .maybeSingle()
-  if (error) throw error
-  return data as Trip | null
+  try {
+    const { data, error } = await supabase
+      .from('trips')
+      .select('*')
+      .eq('slug', slug)
+      .maybeSingle()
+    if (error) throw error
+    return data as Trip | null
+  } catch (err) {
+    warnSnapshotFallback('trip', err)
+    return snapshotTrips.find((t) => t.slug === slug) ?? null
+  }
 }
 
 /** Admin: all trips including inactive. */

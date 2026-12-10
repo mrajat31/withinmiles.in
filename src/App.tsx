@@ -11,6 +11,7 @@ import About from './pages/About'
 import Contact from './pages/Contact'
 import Gallery from './pages/Gallery'
 import ReviewPage from './pages/ReviewPage'
+import ReviewsPage from './pages/ReviewsPage'
 import Community from './pages/Community'
 import Admin from './pages/admin/Admin'
 
@@ -36,6 +37,7 @@ export default function App() {
           <Route path="/gallery" element={<Gallery />} />
           <Route path="/contact" element={<Contact />} />
           <Route path="/review" element={<ReviewPage />} />
+          <Route path="/reviews" element={<ReviewsPage />} />
           <Route path="/community" element={<Community />} />
           <Route path="/admin" element={<Admin />} />
         </Routes>

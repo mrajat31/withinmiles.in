@@ -31,15 +31,16 @@ export const sampleReviews: Review[] = [
   },
 ]
 
-export async function fetchApprovedReviews(): Promise<Review[]> {
+async function loadApprovedReviews(limit?: number): Promise<Review[]> {
   if (!isSupabaseConfigured || !supabase) return sampleReviews
   try {
-    const { data, error } = await supabase
+    let query = supabase
       .from('reviews')
       .select('*')
       .eq('is_approved', true)
       .order('created_at', { ascending: false })
-      .limit(9)
+    if (limit !== undefined) query = query.limit(limit)
+    const { data, error } = await query
     if (error) throw error
     // Real reviews only once the database is live; no sample fallback.
     return (data ?? []) as Review[]
@@ -47,6 +48,14 @@ export async function fetchApprovedReviews(): Promise<Review[]> {
     warnSnapshotFallback('reviews', err)
     return snapshotReviews
   }
+}
+
+export async function fetchApprovedReviews(): Promise<Review[]> {
+  return loadApprovedReviews(9)
+}
+
+export async function fetchAllApprovedReviews(): Promise<Review[]> {
+  return loadApprovedReviews()
 }
 
 /** Owner only: all reviews including pending (enforced by RLS). */

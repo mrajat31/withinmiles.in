@@ -2,7 +2,7 @@
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import type { Review } from '../lib/types'
-import { fetchApprovedReviews, reviewPhotos } from '../lib/reviews'
+import { fetchAllApprovedReviews, reviewPhotos } from '../lib/reviews'
 import { isSupabaseConfigured } from '../lib/supabase'
 import { cdnUrl } from '../lib/cdn'
 import { GOOGLE_REVIEW_URL } from '../lib/trips'
@@ -25,13 +25,17 @@ export default function ReviewsSection() {
   const [active, setActive] = useState(0)
 
   useEffect(() => {
-    fetchApprovedReviews().then(setReviews).catch(() => setReviews([]))
+    fetchAllApprovedReviews().then(setReviews).catch(() => setReviews([]))
   }, [])
+
+  const featuredReviews = reviews.slice(0, 8)
+  const remainingCount = Math.max(0, reviews.length - featuredReviews.length)
+  const fiveStarCount = reviews.filter((review) => review.rating === 5).length
 
   // Gentle auto-scroll: advance one card every 5s, loop back at the end.
   // Pauses while the visitor is hovering, touching or dragging.
   useEffect(() => {
-    if (reviews.length < 2) return
+    if (featuredReviews.length < 2) return
     const id = setInterval(() => {
       const el = trackRef.current
       if (!el || pausedRef.current) return
@@ -42,7 +46,7 @@ export default function ReviewsSection() {
       el.scrollTo({ left: atEnd ? 0 : el.scrollLeft + step, behavior: 'smooth' })
     }, 5000)
     return () => clearInterval(id)
-  }, [reviews.length])
+  }, [featuredReviews.length])
 
   const scrollByCard = (dir: 1 | -1) => {
     const el = trackRef.current
@@ -61,7 +65,7 @@ export default function ReviewsSection() {
   }
 
   // Until the first approved review exists, show an invite instead of stories
-  if (isSupabaseConfigured && reviews.length === 0) {
+  if (isSupabaseConfigured && featuredReviews.length === 0) {
     return (
       <section className="bg-slate-50 py-16">
         <div className="mx-auto max-w-2xl px-4 text-center sm:px-6">
@@ -86,10 +90,18 @@ export default function ReviewsSection() {
             {t('reviews.title')}
           </h2>
           <p className="mt-2 text-slate-500">{t('reviews.subtitle')}</p>
+          {fiveStarCount > 0 && (
+            <div className="mt-4 inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 shadow-sm ring-1 ring-slate-100">
+              <span className="text-sand-400" aria-hidden="true">★★★★★</span>
+              <span className="text-sm font-semibold text-slate-700">
+                {t('reviews.fiveStarCount', { count: fiveStarCount })}
+              </span>
+            </div>
+          )}
         </div>
 
         <div className="relative mt-12">
-          {reviews.length > 1 && (
+          {featuredReviews.length > 1 && (
             <>
               <button
                 type="button"
@@ -119,7 +131,7 @@ export default function ReviewsSection() {
             onTouchEnd={() => { setTimeout(() => { pausedRef.current = false }, 8000) }}
             className="no-scrollbar flex snap-x snap-mandatory gap-6 overflow-x-auto scroll-smooth pb-2"
           >
-            {reviews.map((r) => {
+            {featuredReviews.map((r) => {
               const photos = reviewPhotos(r)
               return (
                 <figure
@@ -157,9 +169,9 @@ export default function ReviewsSection() {
             })}
           </div>
 
-          {reviews.length > 1 && (
+          {featuredReviews.length > 1 && (
             <div className="mt-6 flex justify-center gap-2">
-              {reviews.map((r, i) => (
+              {featuredReviews.map((r, i) => (
                 <span
                   key={r.id}
                   className={`h-1.5 rounded-full transition-all ${
@@ -172,6 +184,14 @@ export default function ReviewsSection() {
         </div>
 
         <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
+          <Link
+            to="/reviews"
+            className="rounded-full border border-brand-600 bg-white px-6 py-3 font-semibold text-brand-700 transition hover:bg-brand-50"
+          >
+            {remainingCount > 0
+              ? t('reviews.readRemaining', { count: remainingCount })
+              : t('reviews.readAll')}
+          </Link>
           <Link
             to="/review"
             className="rounded-full bg-brand-600 px-6 py-3 font-semibold text-white transition hover:bg-brand-700"

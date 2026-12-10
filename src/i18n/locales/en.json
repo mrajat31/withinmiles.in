@@ -94,6 +94,10 @@
   "reviews": {
     "title": "Traveller Stories",
     "subtitle": "Real reviews from real adventures",
+    "readAll": "Read all reviews",
+    "readRemaining": "Read the remaining {{count}} reviews",
+    "fiveStarCount": "{{count}} five-star reviews",
+    "noReviews": "No approved reviews yet. Be the first to share your story!",
     "writeReview": "Write a Review",
     "emptyInvite": "Been on a trip with us? Be the first to share your story, it takes a minute!",
     "googleButton": "Review us on Google",

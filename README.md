@@ -72,6 +72,8 @@ Run [articles.sql](./supabase/articles.sql) in Supabase before deploying the Art
 
 Owners can use **Admin → Articles** to create, edit, publish, unpublish, or delete an article. Add a title, short summary, article text, and an optional cover image. New articles start as drafts; check **Publish on website** to make them public. Article text is entered in one language, and its link cannot be changed after creation.
 
+Article text supports Markdown, including `## Heading`, links and `![photo description](image URL)`. The **Add photo to article** control uploads a photo and adds it to the end of the text; move the image markup to the desired position and replace the placeholder description.
+
 ## Project structure
 
 ```

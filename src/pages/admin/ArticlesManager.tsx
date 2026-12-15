@@ -85,6 +85,19 @@ export default function ArticlesManager() {
     }
   }
 
+  async function handleInlineUpload(file: File) {
+    setUploading(true)
+    setError(null)
+    try {
+      const url = await uploadTripImage(file)
+      setForm((prev) => ({ ...prev, content: `${prev.content.trimEnd()}\n\n![${f('imageDescription')}](${url})\n` }))
+    } catch (e) {
+      setError(e instanceof Error ? e.message : String(e))
+    } finally {
+      setUploading(false)
+    }
+  }
+
   async function handleDelete(article: Article) {
     if (!window.confirm(f('deleteConfirm'))) return
     setError(null)
@@ -117,6 +130,11 @@ export default function ArticlesManager() {
           <label className="block text-sm font-medium text-slate-700">
             {f('content')} *
             <textarea required rows={16} value={form.content} onChange={(e) => setForm((prev) => ({ ...prev, content: e.target.value }))} className={inputCls} />
+            <span className="mt-1 block text-xs font-normal text-slate-500">{f('contentHint')}</span>
+          </label>
+          <label className="inline-block cursor-pointer rounded-full bg-brand-50 px-4 py-2 text-sm font-semibold text-brand-700">
+            {uploading ? t('admin.form.uploading') : f('addInlineImage')}
+            <input type="file" accept="image/*" className="hidden" disabled={uploading} onChange={(e) => { const file = e.target.files?.[0]; if (file) void handleInlineUpload(file); e.target.value = '' }} />
           </label>
           <div>
             <p className="text-sm font-medium text-slate-700">{f('image')}</p>

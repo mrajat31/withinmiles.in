@@ -43,6 +43,11 @@ export default function TripCard({ trip }: { trip: Trip }) {
                 ★ {t('trips.featured')}
               </span>
             )}
+            {trip.is_sold_out && (
+              <span className="rounded-full bg-rose-600 px-3 py-1 text-xs font-bold text-white">
+                {t('trips.soldOut')}
+              </span>
+            )}
           </div>
           <div className="absolute bottom-3 left-3 flex items-center gap-1.5 text-white">
             <svg viewBox="0 0 24 24" fill="none" className="h-4 w-4" stroke="currentColor" strokeWidth="2">
@@ -80,14 +85,16 @@ export default function TripCard({ trip }: { trip: Trip }) {
               {t('community.cardLabel', { price: formatPrice(communityPrice(trip.price)) })}
             </p>
           </div>
-          <a
-            href={whatsappBookingLink(trip, lang)}
-            target="_blank"
-            rel="noreferrer"
-            className="rounded-full bg-brand-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-brand-700"
-          >
-            {t('nav.bookNow')}
-          </a>
+          {!trip.is_sold_out && (
+            <a
+              href={whatsappBookingLink(trip, lang)}
+              target="_blank"
+              rel="noreferrer"
+              className="rounded-full bg-brand-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-brand-700"
+            >
+              {t('nav.bookNow')}
+            </a>
+          )}
         </div>
       </div>
     </article>

@@ -29,6 +29,7 @@ export interface Trip {
   highlights: string[]
   is_active: boolean
   is_featured: boolean
+  is_sold_out?: boolean
   created_at?: string
   approval_status?: 'pending' | 'approved'
   difficulty?: 'beginner' | 'moderate' | 'advanced' | null

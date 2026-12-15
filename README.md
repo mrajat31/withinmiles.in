@@ -62,6 +62,16 @@ Re-deploying after changes = run `npm run build` again and re-upload `dist/`.
 4. Toggle **Visible on website** to hide a trip without deleting it; **Featured on homepage** pins it to the homepage
 5. **Edit** / **Delete** from the list
 
+To mark a trip sold out, edit it, check **Mark trip as sold out**, and save. Uncheck it to reopen the trip. The badge applies to the whole trip and booking buttons are hidden; general WhatsApp enquiries remain available.
+
+Existing Supabase projects must run [sold-out.sql](./supabase/sold-out.sql) in the SQL Editor before deploying this version.
+
+## Articles
+
+Run [articles.sql](./supabase/articles.sql) in Supabase before deploying the Articles section. The SQL uses the existing owner role and trip-image storage bucket.
+
+Owners can use **Admin → Articles** to create, edit, publish, unpublish, or delete an article. Add a title, short summary, article text, and an optional cover image. New articles start as drafts; check **Publish on website** to make them public. Article text is entered in one language, and its link cannot be changed after creation.
+
 ## Project structure
 
 ```

@@ -71,8 +71,9 @@ export function slugify(text: string): string {
 }
 
 /** Public: active trips, featured first then newest. */
-export async function fetchActiveTrips(): Promise<Trip[]> {
+export async function fetchActiveTrips({ allowSnapshot = true }: { allowSnapshot?: boolean } = {}): Promise<Trip[]> {
   if (!isSupabaseConfigured || !supabase) {
+    if (!allowSnapshot) throw new Error('Supabase is not configured')
     return sampleTrips.filter((t) => t.is_active)
   }
   try {
@@ -85,6 +86,7 @@ export async function fetchActiveTrips(): Promise<Trip[]> {
     if (error) throw error
     return (data ?? []) as Trip[]
   } catch (err) {
+    if (!allowSnapshot) throw err
     warnSnapshotFallback('trips', err)
     return snapshotTrips.filter((t) => t.is_active)
   }

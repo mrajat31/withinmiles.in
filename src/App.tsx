@@ -13,6 +13,8 @@ import Gallery from './pages/Gallery'
 import ReviewPage from './pages/ReviewPage'
 import ReviewsPage from './pages/ReviewsPage'
 import Community from './pages/Community'
+import Articles from './pages/Articles'
+import ArticleDetail from './pages/ArticleDetail'
 import Admin from './pages/admin/Admin'
 
 function ScrollToTop() {
@@ -33,6 +35,8 @@ export default function App() {
           <Route path="/" element={<Home />} />
           <Route path="/trips" element={<Trips />} />
           <Route path="/trips/:slug" element={<TripDetail />} />
+          <Route path="/articles" element={<Articles />} />
+          <Route path="/articles/:slug" element={<ArticleDetail />} />
           <Route path="/about" element={<About />} />
           <Route path="/gallery" element={<Gallery />} />
           <Route path="/contact" element={<Contact />} />

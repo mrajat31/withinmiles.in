@@ -145,6 +145,11 @@ export default function TripDetail() {
                   {t(`categories.${tag}`)}
                 </span>
               ))}
+              {trip.is_sold_out && (
+                <span className="rounded-full bg-rose-600 px-3 py-1 text-xs font-bold text-white">
+                  {t('trips.soldOut')}
+                </span>
+              )}
             </div>
             <h1 className="mt-3 font-display text-3xl font-bold text-white sm:text-5xl">
               {tripTitle(trip, lang)}
@@ -327,17 +332,19 @@ export default function TripDetail() {
                 {t('community.join')} →
               </Link>
             </div>
-            <a
-              href={whatsappBookingLink(trip, lang)}
-              target="_blank"
-              rel="noreferrer"
-              className="mt-6 flex w-full items-center justify-center gap-2 rounded-full bg-[#25D366] py-3.5 font-semibold text-white shadow-md shadow-green-500/20 transition hover:scale-[1.02]"
-            >
-              <svg viewBox="0 0 24 24" className="h-5 w-5 fill-current">
-                <path d="M17.5 14.4l-2.1-1c-.3-.1-.6-.1-.8.2l-.6.8c-.2.2-.5.3-.8.2-1-.4-2.6-1.6-3.3-3.2-.1-.3 0-.6.2-.8l.7-.7c.2-.2.3-.6.1-.9l-1-2c-.2-.5-.8-.6-1.2-.3-1 .7-1.7 1.9-1.6 3.1.2 2 1.4 4.2 3.4 5.9 2 1.7 4.1 2.6 6.1 2.5 1.2 0 2.3-.9 2.8-2 .2-.4 0-1-.5-1.2l-1.4-.6zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z" />
-              </svg>
-              {t('tripDetail.bookWhatsApp')}
-            </a>
+            {!trip.is_sold_out && (
+              <a
+                href={whatsappBookingLink(trip, lang)}
+                target="_blank"
+                rel="noreferrer"
+                className="mt-6 flex w-full items-center justify-center gap-2 rounded-full bg-[#25D366] py-3.5 font-semibold text-white shadow-md shadow-green-500/20 transition hover:scale-[1.02]"
+              >
+                <svg viewBox="0 0 24 24" className="h-5 w-5 fill-current">
+                  <path d="M17.5 14.4l-2.1-1c-.3-.1-.6-.1-.8.2l-.6.8c-.2.2-.5.3-.8.2-1-.4-2.6-1.6-3.3-3.2-.1-.3 0-.6.2-.8l.7-.7c.2-.2.3-.6.1-.9l-1-2c-.2-.5-.8-.6-1.2-.3-1 .7-1.7 1.9-1.6 3.1.2 2 1.4 4.2 3.4 5.9 2 1.7 4.1 2.6 6.1 2.5 1.2 0 2.3-.9 2.8-2 .2-.4 0-1-.5-1.2l-1.4-.6zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z" />
+                </svg>
+                {t('tripDetail.bookWhatsApp')}
+              </a>
+            )}
             <a
               href={whatsappGeneralLink()}
               target="_blank"

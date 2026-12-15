@@ -2,6 +2,7 @@
   "nav": {
     "home": "Home",
     "trips": "Trips",
+    "articles": "Articles",
     "gallery": "Gallery",
     "about": "About",
     "contact": "Contact",
@@ -51,6 +52,33 @@
     "instaText": "Catch live trip moments, traveller stories and new launches on our Instagram.",
     "instaButton": "Follow @withinmiles.in"
   },
+  "articles": {
+    "title": "Travel Articles",
+    "subtitle": "Practical guides to help you plan your next adventure",
+    "loading": "Loading articles...",
+    "error": "Could not load articles. Please try again later.",
+    "empty": "Articles are coming soon.",
+    "notFound": "Article not found.",
+    "readMore": "Read article",
+    "back": "All articles",
+    "admin": {
+      "new": "New article",
+      "edit": "Edit article",
+      "save": "Save article",
+      "title": "Title",
+      "slug": "Article link",
+      "slugHint": "Use lowercase English letters, numbers and hyphens. The link cannot be changed after creation.",
+      "summary": "Short summary",
+      "content": "Article text",
+      "image": "Cover image (optional)",
+      "published": "Publish on website",
+      "live": "Published",
+      "draft": "Draft",
+      "empty": "No articles yet.",
+      "required": "Title, summary and article text cannot be blank.",
+      "deleteConfirm": "Delete this article permanently?"
+    }
+  },
   "trips": {
     "title": "Our Trips",
     "subtitle": "Find your next adventure, treks, beaches, road trips and more",
@@ -64,7 +92,8 @@
     "perPerson": "per person",
     "days": "{{days}}D / {{nights}}N",
     "viewDetails": "View Details",
-    "featured": "Featured"
+    "featured": "Featured",
+    "soldOut": "Sold out"
   },
   "categories": {
     "trek": "Trek",
@@ -214,6 +243,7 @@
     "tab_reviews": "Reviews",
     "tab_members": "Members",
     "tab_hero": "Homepage Photos",
+    "tab_articles": "Articles",
     "tab_gallery": "Gallery",
     "galleryTab": {
       "title": "Trip Gallery",
@@ -331,7 +361,8 @@
       "excludes": "Excludes (one per line)",
       "carry": "Things to carry (one per line)",
       "isActive": "Visible on website",
-      "isFeatured": "Featured on homepage"
+      "isFeatured": "Featured on homepage",
+      "isSoldOut": "Mark trip as sold out"
     }
   },
   "common": {
@@ -389,6 +420,7 @@
     "pickRegion": "Pick a place, I know all the good spots! 🏔️",
     "pickTrip": "Here's what I've got, tap one and let's plan it! 👇",
     "noTrips": "Hmm, nothing there right now, but new trips drop all the time! Try another place? 🧭",
+    "loadError": "I couldn't check current trip availability. Please try again later or talk to our team on WhatsApp.",
     "vibeQ": "Okay okay, tell me the vibe, what does your heart say? ❤️",
     "vibe_mountains": "🏔️ Mountains & treks",
     "vibe_beach": "🏖️ Beach & chill",

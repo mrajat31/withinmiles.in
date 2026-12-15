@@ -140,6 +140,7 @@ create table if not exists public.trips (
   highlights text[] not null default '{}',
   is_active boolean not null default true,
   is_featured boolean not null default false,
+  is_sold_out boolean not null default false,
   approval_status text not null default 'approved'
     check (approval_status in ('pending', 'approved')),
   best_months text,
@@ -252,6 +253,31 @@ create policy "Team can delete trip images"
   on storage.objects for delete
   to authenticated
   using (bucket_id = 'trip-images');
+
+-- Articles: public reads published articles; only owners manage drafts and posts.
+create table if not exists public.articles (
+  id uuid primary key default gen_random_uuid(),
+  created_at timestamptz not null default now(),
+  slug text not null unique check (slug ~ '^[a-z0-9]+(-[a-z0-9]+)*$'),
+  title text not null check (length(trim(title)) > 0),
+  summary text not null check (length(trim(summary)) > 0),
+  content text not null check (length(trim(content)) > 0),
+  image_url text,
+  is_published boolean not null default false
+);
+
+alter table public.articles enable row level security;
+
+create policy "Public can read published articles"
+  on public.articles for select using (is_published = true);
+
+create policy "Owner manages articles"
+  on public.articles for all to authenticated
+  using (public.is_owner())
+  with check (public.is_owner());
+
+grant select on public.articles to anon;
+grant select, insert, update, delete on public.articles to authenticated;
 
 -- Reviews: anyone can submit (hidden until approved), public reads approved only.
 -- Approve a review in: Supabase Dashboard → Table Editor → reviews → set is_approved = true

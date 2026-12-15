@@ -12,10 +12,11 @@ import ReviewsManager from './ReviewsManager'
 import MembersManager from './MembersManager'
 import HeroManager from './HeroManager'
 import GalleryManager from './GalleryManager'
+import ArticlesManager from './ArticlesManager'
 import { parseTripTemplate } from '../../lib/templateParser'
 import type { TripInput } from '../../lib/types'
 
-type Tab = 'trips' | 'profile' | 'gallery' | 'team' | 'reviews' | 'members' | 'hero'
+type Tab = 'trips' | 'profile' | 'gallery' | 'team' | 'reviews' | 'members' | 'hero' | 'articles'
 
 export default function AdminDashboard() {
   const { t } = useTranslation()
@@ -107,8 +108,8 @@ export default function AdminDashboard() {
       </div>
 
       {/* Tabs */}
-      <div className="mt-6 flex gap-2">
-        {(['trips', 'profile', 'gallery', ...(isOwner ? (['team', 'reviews', 'members', 'hero'] as Tab[]) : [])] as Tab[]).map((tb) => (
+      <div className="mt-6 flex flex-wrap gap-2">
+        {(['trips', 'profile', 'gallery', ...(isOwner ? (['team', 'reviews', 'members', 'hero', 'articles'] as Tab[]) : [])] as Tab[]).map((tb) => (
           <button
             key={tb}
             onClick={() => setTab(tb)}
@@ -179,6 +180,7 @@ export default function AdminDashboard() {
       {tab === 'reviews' && isOwner && <ReviewsManager />}
       {tab === 'members' && isOwner && <MembersManager />}
       {tab === 'hero' && isOwner && <HeroManager />}
+      {tab === 'articles' && isOwner && <ArticlesManager />}
       {tab === 'trips' && (loading ? (
         <p className="py-20 text-center text-slate-400">{t('trips.loading')}</p>
       ) : trips.length === 0 ? (

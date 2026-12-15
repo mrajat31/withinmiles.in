@@ -48,6 +48,7 @@ export default function TripForm({ trip, initial = null, photoOnly = false, onDo
     things_to_carry: (seed?.things_to_carry ?? []).join('\n'),
     is_active: seed?.is_active ?? true,
     is_featured: seed?.is_featured ?? false,
+    is_sold_out: seed?.is_sold_out ?? false,
   })
   const [saving, setSaving] = useState(false)
   const [uploading, setUploading] = useState(false)
@@ -157,6 +158,7 @@ export default function TripForm({ trip, initial = null, photoOnly = false, onDo
       things_to_carry: form.things_to_carry.split('\n').map((x) => x.trim()).filter(Boolean),
       is_active: form.is_active,
       is_featured: form.is_featured,
+      is_sold_out: form.is_sold_out,
     }
     try {
       if (trip) {
@@ -410,6 +412,10 @@ export default function TripForm({ trip, initial = null, photoOnly = false, onDo
           <label className="flex items-center gap-2 text-sm font-medium text-slate-700">
             <input type="checkbox" checked={form.is_featured} onChange={(e) => set('is_featured', e.target.checked)} className="h-4 w-4 accent-brand-600" />
             {f('isFeatured')}
+          </label>
+          <label className="flex items-center gap-2 text-sm font-medium text-slate-700">
+            <input type="checkbox" checked={form.is_sold_out} onChange={(e) => set('is_sold_out', e.target.checked)} className="h-4 w-4 accent-brand-600" />
+            {f('isSoldOut')}
           </label>
         </div>
         </>}

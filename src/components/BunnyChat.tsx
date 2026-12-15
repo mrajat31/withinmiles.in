@@ -2,9 +2,9 @@ import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import type { Trip } from '../lib/types'
 import { tripTags } from '../lib/types'
+import { availableChatTrips, nextChatDeparture } from '../lib/chatTrips'
 import {
   fetchActiveTrips,
-  sortUpcoming,
   tripTitle,
   formatPrice,
   WHATSAPP_NUMBER,
@@ -53,7 +53,12 @@ export default function BunnyChat() {
   useEffect(() => {
     if (open && !greeted.current) {
       greeted.current = true
-      fetchActiveTrips().then((data) => setTrips(sortUpcoming(data))).catch(() => setTrips([]))
+      fetchActiveTrips({ allowSnapshot: false })
+        .then((data) => setTrips(availableChatTrips(data, new Date().toISOString().slice(0, 10))))
+        .catch((error: unknown) => {
+          console.error('Unable to load current trips for Bunny', error)
+          pushBot([t('bot.loadError')])
+        })
       pushBot([t('bot.greeting1'), t('bot.greeting2')])
     }
   }, [open]) // eslint-disable-line react-hooks/exhaustive-deps
@@ -139,7 +144,7 @@ export default function BunnyChat() {
       pushBot([t('bot.pickTrip')])
     } else {
       setStep('noresults')
-      pushBot([t('bot.noMatch'), t('bot.recoIntro'), t(`bot.reco_${vibe}`), t('bot.afterReco')])
+      pushBot([t('bot.noMatch')])
     }
   }
 
@@ -290,7 +295,8 @@ export default function BunnyChat() {
         )
       case 'date': {
         const chips: string[] = []
-        if (chosen?.start_date) chips.push(chosen.start_date)
+        const departure = chosen && nextChatDeparture(chosen, new Date().toISOString().slice(0, 10))
+        if (departure) chips.push(departure)
         chips.push(t('bot.flexible'))
         return (
           <>

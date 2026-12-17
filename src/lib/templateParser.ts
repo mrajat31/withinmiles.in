@@ -5,6 +5,7 @@ const REGION_KEYS = [
   'himachal',
   'uttarakhand',
   'kashmir',
+  'ladakh',
   'arunachal',
   'meghalaya',
   'goa',

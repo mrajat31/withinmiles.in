@@ -60,6 +60,7 @@ export const REGIONS = [
   'himachal',
   'uttarakhand',
   'kashmir',
+  'ladakh',
   'arunachal',
   'meghalaya',
   'goa',

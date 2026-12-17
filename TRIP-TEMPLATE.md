@@ -11,7 +11,7 @@ The FIRST photo becomes the main card photo. Send photos along with this file (c
 TRIP 1
 ====================================================================
 Trip name           : 
-Region              : (choose one: Maharashtra / Himachal / Uttarakhand / Kashmir / Arunachal / Meghalaya / Goa / International / Other)
+Region              : (choose one: Maharashtra / Himachal / Uttarakhand / Kashmir / Leh Ladakh / Arunachal / Meghalaya / Goa / International / Other)
 Category            : (one or more, comma separated: Trek / Road Trip / Beach / Adventure / Weekend / Pilgrimage, e.g. Trek, Adventure)
 Destination label   : (what shows on the card, e.g. "Maharashtra" or "Spiti, Himachal")
 Days / Nights       : (e.g. 2D/1N)

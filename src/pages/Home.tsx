@@ -14,12 +14,13 @@ import {
 import { fetchHeroImages } from '../lib/heroImages'
 import { cdnUrl } from '../lib/cdn'
 
-/** Verified destination thumbnails (each from that place's own Wikipedia article). */
+/** Destination thumbnails. */
 const REGION_IMAGES: Record<string, string> = {
   maharashtra: '/images/harishchandragad.jpg',
   himachal: '/images/region-himachal.jpg',
   uttarakhand: '/images/region-uttarakhand.jpg',
   kashmir: '/images/region-kashmir.jpg',
+  ladakh: '/images/region-ladakh.jpg',
   arunachal: '/images/region-arunachal.jpg',
   meghalaya: '/images/region-meghalaya.jpg',
   goa: '/images/region-goa.jpg',

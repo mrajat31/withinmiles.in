@@ -125,7 +125,7 @@ create table if not exists public.trips (
   description_mr text,
   destination text not null,
   region text not null default 'other'
-    check (region in ('maharashtra','himachal','uttarakhand','kashmir','arunachal','meghalaya','goa','international','other')),
+    check (region in ('maharashtra','himachal','uttarakhand','kashmir','ladakh','arunachal','meghalaya','goa','international','other')),
   category text not null default 'trek'
     check (category in ('trek','roadtrip','beach','adventure','weekend','pilgrimage')),
   categories text[] not null default '{}'
